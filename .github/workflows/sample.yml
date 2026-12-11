@@ -1,0 +1,48 @@
+name: Release Scheduler
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Run on a GitHub runner or submit to HyperExecute
+        type: choice
+        options: [github, hyperexecute]
+        default: github
+      revision:
+        description: The original fixture has one intentional failure
+        type: choice
+        options: [before, after]
+        default: before
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: inputs.target == 'github'
+        run: |
+          python -m pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - if: inputs.target == 'github'
+        name: Run the four browser assertions
+        env:
+          REVISION: ${{ inputs.revision }}
+        run: python run.py --revision "$REVISION" --surface github
+      - if: inputs.target == 'github' && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-scheduler-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: warn
+      - if: inputs.target == 'hyperexecute'
+        name: Submit bounded HyperExecute Job
+        env:
+          LT_USERNAME: ${{ secrets.LT_USERNAME }}
+          LT_ACCESS_KEY: ${{ secrets.LT_ACCESS_KEY }}
+          REVISION: ${{ inputs.revision }}
+        run: |
+          if [ "$REVISION" = after ]; then ./run verify; else ./run; fi
