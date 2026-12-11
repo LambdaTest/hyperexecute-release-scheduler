@@ -6,7 +6,7 @@ jobLabel: [release-scheduler-onboarding]
 retryOnFailure: false
 testSuiteTimeout: 10
 pre:
-  - python3 -m pip install --user playwright==1.63.0
+  - python3 -m pip install --user playwright==1.48.0
   - python3 -m playwright install --with-deps chromium
 testDiscovery:
   type: raw
