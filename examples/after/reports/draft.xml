@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="draft" tests="2" failures="0" errors="0" skipped="0"><testcase name="Draft keeps its title" classname="draft" /><testcase name="Time zone is displayed" classname="draft" /></testsuite>

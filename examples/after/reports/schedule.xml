@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="schedule" tests="2" failures="0" errors="0" skipped="0"><testcase name="UTC schedule is unchanged" classname="schedule" /><testcase name="New York schedule converts to UTC" classname="schedule" /></testsuite>

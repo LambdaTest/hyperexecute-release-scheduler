@@ -1,0 +1,11 @@
+evidence/
+.venv/
+__pycache__/
+.env
+.env.*
+node_modules/
+.DS_Store
+hyperexecute
+hyperexecute.exe
+hyperexecute.log
+*.log

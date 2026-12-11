@@ -1,0 +1,21 @@
+{
+  "spec": "schedule",
+  "started": 1796826578.5584042,
+  "checks": [
+    {
+      "key": "schedule-1",
+      "name": "UTC schedule is unchanged",
+      "expected": "2026-12-09T09:00:00.000Z",
+      "actual": "2026-12-09T09:00:00.000Z",
+      "passed": true
+    },
+    {
+      "key": "schedule-2",
+      "name": "New York schedule converts to UTC",
+      "expected": "2026-12-09T14:00:00.000Z",
+      "actual": "2026-12-09T09:00:00.000Z",
+      "passed": false
+    }
+  ],
+  "finished": 1796826580.944421
+}

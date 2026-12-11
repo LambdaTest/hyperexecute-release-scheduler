@@ -1,0 +1,23 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+case "${1:-first}" in
+  first) config=hyperexecute.yaml ;;
+  verify) config=hyperexecute-verify.yaml ;;
+  *) echo 'Usage: ./run [verify]' >&2; exit 2 ;;
+esac
+: "${LT_USERNAME:?Set LT_USERNAME from your TestMu account}"
+: "${LT_ACCESS_KEY:?Set LT_ACCESS_KEY from your TestMu account}"
+command -v python3 >/dev/null || { echo 'Install Python 3 for local test discovery.' >&2; exit 1; }
+case "$(uname -s)" in Darwin) platform=darwin ;; Linux) platform=linux ;; *) echo 'Use run.ps1 on Windows.' >&2; exit 1 ;; esac
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/hyperexecute-sample/$platform"
+mkdir -p "$cache"
+cli="$cache/hyperexecute"
+if [ ! -x "$cli" ]; then
+  temp=$(mktemp "$cache/download.XXXXXX")
+  trap 'rm -f "$temp"' EXIT
+  curl -fL "https://downloads.lambdatest.com/hyperexecute/$platform/hyperexecute" -o "$temp"
+  chmod 700 "$temp"
+  mv "$temp" "$cli"
+fi
+exec "$cli" --user "$LT_USERNAME" --key "$LT_ACCESS_KEY" --config "$config"

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Launch Notes</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui;margin:0;background:#f6f8fa;color:#24292f}main{max-width:590px;margin:48px auto;background:white;border:1px solid #d0d7de;border-radius:8px;padding:28px}
+header{font-size:13px;border-bottom:1px solid #d0d7de;padding:14px 22px;background:white;font-weight:650}
+h1{margin:0 0 6px;font-size:26px}p{margin:0 0 18px;color:#57606a}label{display:block;font-weight:600;margin:12px 0 4px}input,select{width:100%;padding:9px;border:1px solid #8c959f;border-radius:6px;background:white;color:#24292f;font:inherit}
+button{padding:8px 14px;border-radius:6px;border:1px solid #1f803a;background:#1f803a;color:white;font:inherit;font-weight:600;margin-top:18px}
+output{display:block;margin-top:20px;background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;padding:14px}output:empty{display:none}small{display:block;color:#57606a}
+</style>
+<header>Launch Notes · Sample workspace</header>
+<main><h1>Schedule announcement</h1><p>Prepare a release note for your team.</p>
+<form id="schedule"><label for="title">Title</label><input id="title" value="Ship dashboard filters" required>
+<label for="send">Local date and time</label><input id="send" type="datetime-local" value="2026-12-09T09:00" required>
+<label for="zone">Time zone</label><select id="zone"><option value="America/New_York">New York (EST)</option><option value="UTC">UTC</option></select>
+<button>Schedule</button></form><output id="receipt" aria-live="polite"></output></main>
+<script>
+const fixed = new URLSearchParams(location.search).get("revision") === "after";
+const form = document.querySelector("#schedule");
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  const input = document.querySelector("#send").value;
+  const zone = document.querySelector("#zone").value;
+  const wallTime = new Date(input + ":00Z");
+  let timestamp = wallTime.valueOf();
+  if (fixed && zone !== "UTC") {
+    // A fixed December date keeps the sample outside DST transitions.
+    // Determine the offset for the fixture's supported zones using IANA data.
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone:zone, timeZoneName:"longOffset" }).formatToParts(wallTime);
+    const offset = parts.find(part => part.type === "timeZoneName").value;
+    const match = /^GMT([+-])(\d\d):(\d\d)$/.exec(offset);
+    if (match) timestamp -= (match[1] === "-" ? -1 : 1) * (Number(match[2])*60 + Number(match[3])) * 60000;
+  }
+  const receipt = document.querySelector("#receipt");
+  const name = document.createElement("strong");
+  name.textContent = document.querySelector("#title").value;
+  const time = document.createElement("small");
+  time.dataset.utc = new Date(timestamp).toISOString();
+  time.textContent = "Scheduled for " + time.dataset.utc.slice(11,16) + " UTC";
+  receipt.replaceChildren(name, time);
+});
+</script></html>

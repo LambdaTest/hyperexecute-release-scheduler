@@ -1,0 +1,19 @@
+{
+  "name": "hyperexecute-release-scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "python3 quick_run.py",
+    "sample": "python3 run.py --surface terminal",
+    "control": "python3 run.py --surface terminal --revision after"
+  },
+  "bin": {
+    "he-release-scheduler": "bin/release-scheduler.cjs"
+  },
+  "files": [
+    "bin",
+    "run.py",
+    "announcement.html",
+    "requirements.txt"
+  ]
+}

@@ -1,0 +1,3 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="schedule" tests="2" failures="1" errors="0" skipped="0"><testcase name="UTC schedule is unchanged" classname="schedule" /><testcase name="New York schedule converts to UTC" classname="schedule"><failure message="Assertion mismatch">Expected 2026-12-09T14:00:00.000Z
+Observed 2026-12-09T09:00:00.000Z</failure></testcase></testsuite>

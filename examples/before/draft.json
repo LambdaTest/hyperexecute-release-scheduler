@@ -1,0 +1,21 @@
+{
+  "spec": "draft",
+  "started": 1796826578.558361,
+  "checks": [
+    {
+      "key": "draft-1",
+      "name": "Draft keeps its title",
+      "expected": "Ship dashboard filters",
+      "actual": "Ship dashboard filters",
+      "passed": true
+    },
+    {
+      "key": "draft-2",
+      "name": "Time zone is displayed",
+      "expected": "New York (EST)",
+      "actual": "New York (EST)",
+      "passed": true
+    }
+  ],
+  "finished": 1796826580.746591
+}

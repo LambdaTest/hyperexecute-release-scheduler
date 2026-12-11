@@ -1,0 +1,24 @@
+version: "0.1"
+runson: linux
+autosplit: true
+concurrency: 2
+jobLabel: [release-scheduler-onboarding]
+retryOnFailure: false
+testSuiteTimeout: 10
+pre:
+  - python3 -m pip install --user playwright==1.63.0
+  - python3 -m playwright install --with-deps chromium
+testDiscovery:
+  type: raw
+  mode: local
+  command: python3 run.py --discover
+testRunnerCommand: python3 run.py --revision after --surface hyperexecute --spec "$test"
+uploadArtifacts:
+  - name: release-announcement-evidence
+    path:
+      - evidence/after/**
+report: true
+partialReports:
+  frameworkName: junit
+  location: evidence/junit/
+  type: xml

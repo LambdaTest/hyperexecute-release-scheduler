@@ -1,0 +1,426 @@
+[
+  {
+    "demo": "github-failed",
+    "events": [
+      {
+        "name": "operation_started",
+        "operation": "github",
+        "stage": "discover_tests",
+        "reason_code": null,
+        "outcome": null,
+        "operation_id": "c42a3a23-7114-433f-830d-53b274214f29",
+        "attempt_id": "e8234bae-870a-44d7-b8a6-e5286732cfa5",
+        "attempt_number": 1,
+        "retry_of": null,
+        "mode": "prototype"
+      },
+      {
+        "name": "github_failed",
+        "operation": "github",
+        "stage": "discover_tests",
+        "reason_code": "provider_unavailable",
+        "outcome": "failed",
+        "operation_id": "c42a3a23-7114-433f-830d-53b274214f29",
+        "attempt_id": "e8234bae-870a-44d7-b8a6-e5286732cfa5",
+        "attempt_number": 1,
+        "retry_of": null,
+        "mode": "prototype"
+      },
+      {
+        "name": "operation_started",
+        "operation": "github",
+        "stage": "discover_tests",
+        "reason_code": null,
+        "outcome": null,
+        "operation_id": "c42a3a23-7114-433f-830d-53b274214f29",
+        "attempt_id": "ad9948d8-7b41-4848-adbd-da6373d7c779",
+        "attempt_number": 2,
+        "retry_of": "e8234bae-870a-44d7-b8a6-e5286732cfa5",
+        "mode": "prototype"
+      },
+      {
+        "name": "operation_succeeded",
+        "operation": "github",
+        "stage": "discover_tests",
+        "reason_code": "",
+        "outcome": "succeeded",
+        "operation_id": "c42a3a23-7114-433f-830d-53b274214f29",
+        "attempt_id": "ad9948d8-7b41-4848-adbd-da6373d7c779",
+        "attempt_number": 2,
+        "retry_of": "e8234bae-870a-44d7-b8a6-e5286732cfa5",
+        "mode": "prototype"
+      }
+    ]
+  },
+  {
+    "demo": "github-launch-failed",
+    "events": [
+      {
+        "name": "operation_started",
+        "operation": "github",
+        "stage": "submit_job",
+        "reason_code": null,
+        "outcome": null,
+        "operation_id": "720849e8-ab11-4e1c-ab50-2e74b6c33bdb",
+        "attempt_id": "62441d9e-5a19-499d-a3ec-214f8f139c21",
+        "attempt_number": 1,
+        "retry_of": null,
+        "mode": "prototype"
+      },
+      {
+        "name": "github_failed",
+        "operation": "github",
+        "stage": "submit_job",
+        "reason_code": "launch_rejected",
+        "outcome": "failed",
+        "operation_id": "720849e8-ab11-4e1c-ab50-2e74b6c33bdb",
+        "attempt_id": "62441d9e-5a19-499d-a3ec-214f8f139c21",
+        "attempt_number": 1,
+        "retry_of": null,
+        "mode": "prototype"
+      },
+      {
+        "name": "operation_started",
+        "operation": "github",
+        "stage": "submit_job",
+        "reason_code": null,
+        "outcome": null,
+        "operation_id": "720849e8-ab11-4e1c-ab50-2e74b6c33bdb",
+        "attempt_id": "7b2f80fa-ad85-4fe9-afcb-5f54206421e0",
+        "attempt_number": 2,
+        "retry_of": "62441d9e-5a19-499d-a3ec-214f8f139c21",
+        "mode": "prototype"
+      },
+      {
+        "name": "operation_succeeded",
+        "operation": "github",
+        "stage": "submit_job",
+        "reason_code": "",
+        "outcome": "succeeded",
+        "operation_id": "720849e8-ab11-4e1c-ab50-2e74b6c33bdb",
+        "attempt_id": "7b2f80fa-ad85-4fe9-afcb-5f54206421e0",
+        "attempt_number": 2,
+        "retry_of": "62441d9e-5a19-499d-a3ec-214f8f139c21",
+        "mode": "prototype"
+      }
+    ]
+  },
+  {
+    "demo": "agent-failed",
+    "events": [
+      {
+        "name": "operation_started",
+        "operation": "agent",
+        "stage": "submit_job",
+        "reason_code": null,
+        "outcome": null,
+        "operation_id": "7e1e1fdc-a68e-44b1-8163-2671389ca89c",
+        "attempt_id": "6bc88486-806d-46f1-b035-1f414b8fa321",
+        "attempt_number": 1,
+        "retry_of": null,
+        "mode": "prototype"
+      },
+      {
+        "name": "agent_failed",
+        "operation": "agent",
+        "stage": "submit_job",
+        "reason_code": "handoff_timeout",
+        "outcome": "failed",
+        "operation_id": "7e1e1fdc-a68e-44b1-8163-2671389ca89c",
+        "attempt_id": "6bc88486-806d-46f1-b035-1f414b8fa321",
+        "attempt_number": 1,
+        "retry_of": null,
+        "mode": "prototype"
+      },
+      {
+        "name": "operation_started",
+        "operation": "agent",
+        "stage": "submit_job",
+        "reason_code": null,
+        "outcome": null,
+        "operation_id": "7e1e1fdc-a68e-44b1-8163-2671389ca89c",
+        "attempt_id": "40a028c8-3ff2-4966-8d4b-33fd2dd41b44",
+        "attempt_number": 2,
+        "retry_of": "6bc88486-806d-46f1-b035-1f414b8fa321",
+        "mode": "prototype"
+      },
+      {
+        "name": "operation_succeeded",
+        "operation": "agent",
+        "stage": "submit_job",
+        "reason_code": "",
+        "outcome": "succeeded",
+        "operation_id": "7e1e1fdc-a68e-44b1-8163-2671389ca89c",
+        "attempt_id": "40a028c8-3ff2-4966-8d4b-33fd2dd41b44",
+        "attempt_number": 2,
+        "retry_of": "6bc88486-806d-46f1-b035-1f414b8fa321",
+        "mode": "prototype"
+      }
+    ]
+  },
+  {
+    "demo": "cli-failed",
+    "events": [
+      {
+        "name": "operation_started",
+        "operation": "cli",
+        "stage": "submit_job",
+        "reason_code": null,
+        "outcome": null,
+        "operation_id": "b4aaab13-3576-4b06-9e76-c1839799515b",
+        "attempt_id": "2afaf7fa-375d-4a4f-a5e8-575698f606a8",
+        "attempt_number": 1,
+        "retry_of": null,
+        "mode": "prototype"
+      },
+      {
+        "name": "cli_failed",
+        "operation": "cli",
+        "stage": "submit_job",
+        "reason_code": "cli_exit_nonzero",
+        "outcome": "failed",
+        "operation_id": "b4aaab13-3576-4b06-9e76-c1839799515b",
+        "attempt_id": "2afaf7fa-375d-4a4f-a5e8-575698f606a8",
+        "attempt_number": 1,
+        "retry_of": null,
+        "mode": "prototype"
+      },
+      {
+        "name": "operation_started",
+        "operation": "cli",
+        "stage": "submit_job",
+        "reason_code": null,
+        "outcome": null,
+        "operation_id": "b4aaab13-3576-4b06-9e76-c1839799515b",
+        "attempt_id": "964fd767-8814-4185-8895-eb750237ef45",
+        "attempt_number": 2,
+        "retry_of": "2afaf7fa-375d-4a4f-a5e8-575698f606a8",
+        "mode": "prototype"
+      },
+      {
+        "name": "operation_succeeded",
+        "operation": "cli",
+        "stage": "submit_job",
+        "reason_code": "",
+        "outcome": "succeeded",
+        "operation_id": "b4aaab13-3576-4b06-9e76-c1839799515b",
+        "attempt_id": "964fd767-8814-4185-8895-eb750237ef45",
+        "attempt_number": 2,
+        "retry_of": "2afaf7fa-375d-4a4f-a5e8-575698f606a8",
+        "mode": "prototype"
+      }
+    ]
+  },
+  {
+    "demo": "sample-failed",
+    "events": [
+      {
+        "name": "operation_started",
+        "operation": "sample",
+        "stage": "submit_job",
+        "reason_code": null,
+        "outcome": null,
+        "operation_id": "7850e1cc-4858-4123-ae31-812a87c2740a",
+        "attempt_id": "233254d9-bf67-4ac1-8d5f-b8ed58124d65",
+        "attempt_number": 1,
+        "retry_of": null,
+        "mode": "prototype"
+      },
+      {
+        "name": "sample_failed",
+        "operation": "sample",
+        "stage": "submit_job",
+        "reason_code": "scheduler_unavailable",
+        "outcome": "failed",
+        "operation_id": "7850e1cc-4858-4123-ae31-812a87c2740a",
+        "attempt_id": "233254d9-bf67-4ac1-8d5f-b8ed58124d65",
+        "attempt_number": 1,
+        "retry_of": null,
+        "mode": "prototype"
+      },
+      {
+        "name": "operation_started",
+        "operation": "sample",
+        "stage": "submit_job",
+        "reason_code": null,
+        "outcome": null,
+        "operation_id": "7850e1cc-4858-4123-ae31-812a87c2740a",
+        "attempt_id": "2403291f-b6b1-41e7-ae71-6d5d6088b6bb",
+        "attempt_number": 2,
+        "retry_of": "233254d9-bf67-4ac1-8d5f-b8ed58124d65",
+        "mode": "prototype"
+      },
+      {
+        "name": "operation_succeeded",
+        "operation": "sample",
+        "stage": "submit_job",
+        "reason_code": "",
+        "outcome": "succeeded",
+        "operation_id": "7850e1cc-4858-4123-ae31-812a87c2740a",
+        "attempt_id": "2403291f-b6b1-41e7-ae71-6d5d6088b6bb",
+        "attempt_number": 2,
+        "retry_of": "233254d9-bf67-4ac1-8d5f-b8ed58124d65",
+        "mode": "prototype"
+      }
+    ]
+  },
+  {
+    "demo": "rca-failed",
+    "events": [
+      {
+        "name": "operation_started",
+        "operation": "rca",
+        "stage": "generate_analysis",
+        "reason_code": null,
+        "outcome": null,
+        "operation_id": "2319bdca-324d-4fb6-bd8a-b280d03ced3c",
+        "attempt_id": "65f07a54-13c7-4d2c-8d0f-feca395fb65d",
+        "attempt_number": 1,
+        "retry_of": null,
+        "mode": "prototype"
+      },
+      {
+        "name": "rca_failed",
+        "operation": "rca",
+        "stage": "generate_analysis",
+        "reason_code": "provider_timeout",
+        "outcome": "failed",
+        "operation_id": "2319bdca-324d-4fb6-bd8a-b280d03ced3c",
+        "attempt_id": "65f07a54-13c7-4d2c-8d0f-feca395fb65d",
+        "attempt_number": 1,
+        "retry_of": null,
+        "mode": "prototype"
+      },
+      {
+        "name": "operation_started",
+        "operation": "rca",
+        "stage": "generate_analysis",
+        "reason_code": null,
+        "outcome": null,
+        "operation_id": "2319bdca-324d-4fb6-bd8a-b280d03ced3c",
+        "attempt_id": "22ffae6c-396b-4c36-b469-9e6f8f85e711",
+        "attempt_number": 2,
+        "retry_of": "65f07a54-13c7-4d2c-8d0f-feca395fb65d",
+        "mode": "prototype"
+      },
+      {
+        "name": "operation_succeeded",
+        "operation": "rca",
+        "stage": "generate_analysis",
+        "reason_code": "",
+        "outcome": "succeeded",
+        "operation_id": "2319bdca-324d-4fb6-bd8a-b280d03ced3c",
+        "attempt_id": "22ffae6c-396b-4c36-b469-9e6f8f85e711",
+        "attempt_number": 2,
+        "retry_of": "65f07a54-13c7-4d2c-8d0f-feca395fb65d",
+        "mode": "prototype"
+      }
+    ]
+  },
+  {
+    "demo": "report-failed",
+    "events": [
+      {
+        "name": "operation_started",
+        "operation": "evidence",
+        "stage": "load_report",
+        "reason_code": null,
+        "outcome": null,
+        "operation_id": "52643924-0795-44af-a417-7529236ba6c3",
+        "attempt_id": "43b1df54-9a66-40fd-816a-35ce112f4a5d",
+        "attempt_number": 1,
+        "retry_of": null,
+        "mode": "prototype"
+      },
+      {
+        "name": "evidence_failed",
+        "operation": "evidence",
+        "stage": "load_report",
+        "reason_code": "report_unavailable",
+        "outcome": "failed",
+        "operation_id": "52643924-0795-44af-a417-7529236ba6c3",
+        "attempt_id": "43b1df54-9a66-40fd-816a-35ce112f4a5d",
+        "attempt_number": 1,
+        "retry_of": null,
+        "mode": "prototype"
+      },
+      {
+        "name": "operation_started",
+        "operation": "evidence",
+        "stage": "load_report",
+        "reason_code": null,
+        "outcome": null,
+        "operation_id": "52643924-0795-44af-a417-7529236ba6c3",
+        "attempt_id": "18903343-8ff3-401b-8ed1-f27d8e828796",
+        "attempt_number": 2,
+        "retry_of": "43b1df54-9a66-40fd-816a-35ce112f4a5d",
+        "mode": "prototype"
+      },
+      {
+        "name": "operation_succeeded",
+        "operation": "evidence",
+        "stage": "load_report",
+        "reason_code": "",
+        "outcome": "succeeded",
+        "operation_id": "52643924-0795-44af-a417-7529236ba6c3",
+        "attempt_id": "18903343-8ff3-401b-8ed1-f27d8e828796",
+        "attempt_number": 2,
+        "retry_of": "43b1df54-9a66-40fd-816a-35ce112f4a5d",
+        "mode": "prototype"
+      }
+    ]
+  },
+  {
+    "demo": "checkout-failed",
+    "events": [
+      {
+        "name": "operation_started",
+        "operation": "checkout",
+        "stage": "submit_purchase",
+        "reason_code": null,
+        "outcome": null,
+        "operation_id": "ab47c82a-701d-49c3-bd96-2746a61dd8a9",
+        "attempt_id": "d33072e1-dbbc-4bc3-8128-52548712f819",
+        "attempt_number": 1,
+        "retry_of": null,
+        "mode": "prototype"
+      },
+      {
+        "name": "checkout_failed",
+        "operation": "checkout",
+        "stage": "submit_purchase",
+        "reason_code": "payment_declined",
+        "outcome": "failed",
+        "operation_id": "ab47c82a-701d-49c3-bd96-2746a61dd8a9",
+        "attempt_id": "d33072e1-dbbc-4bc3-8128-52548712f819",
+        "attempt_number": 1,
+        "retry_of": null,
+        "mode": "prototype"
+      },
+      {
+        "name": "operation_started",
+        "operation": "checkout",
+        "stage": "submit_purchase",
+        "reason_code": null,
+        "outcome": null,
+        "operation_id": "ab47c82a-701d-49c3-bd96-2746a61dd8a9",
+        "attempt_id": "d0a21daf-589a-4000-9e34-494dc2e8359a",
+        "attempt_number": 2,
+        "retry_of": "d33072e1-dbbc-4bc3-8128-52548712f819",
+        "mode": "prototype"
+      },
+      {
+        "name": "operation_succeeded",
+        "operation": "checkout",
+        "stage": "submit_purchase",
+        "reason_code": "",
+        "outcome": "succeeded",
+        "operation_id": "ab47c82a-701d-49c3-bd96-2746a61dd8a9",
+        "attempt_id": "d0a21daf-589a-4000-9e34-494dc2e8359a",
+        "attempt_number": 2,
+        "retry_of": "d33072e1-dbbc-4bc3-8128-52548712f819",
+        "mode": "prototype"
+      }
+    ]
+  }
+]

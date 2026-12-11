@@ -1,0 +1,41 @@
+{
+  "run_id": "1916d01e-3207-4204-b6f0-306357164fce",
+  "surface": "quick-run",
+  "revision": "before",
+  "passed": 3,
+  "failed": 1,
+  "checks": [
+    {
+      "key": "draft-1",
+      "name": "Draft keeps its title",
+      "expected": "Ship dashboard filters",
+      "actual": "Ship dashboard filters",
+      "passed": true
+    },
+    {
+      "key": "draft-2",
+      "name": "Time zone is displayed",
+      "expected": "New York (EST)",
+      "actual": "New York (EST)",
+      "passed": true
+    },
+    {
+      "key": "schedule-1",
+      "name": "UTC schedule is unchanged",
+      "expected": "2026-12-09T09:00:00.000Z",
+      "actual": "2026-12-09T09:00:00.000Z",
+      "passed": true
+    },
+    {
+      "key": "schedule-2",
+      "name": "New York schedule converts to UTC",
+      "expected": "2026-12-09T14:00:00.000Z",
+      "actual": "2026-12-09T09:00:00.000Z",
+      "passed": false
+    }
+  ],
+  "tasks": [
+    "draft",
+    "schedule"
+  ]
+}
