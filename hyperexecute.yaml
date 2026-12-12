@@ -18,6 +18,7 @@ post:
   - pwd
   - find evidence -maxdepth 4 | head -60
   - mkdir -p upload-check && cp -R evidence/before upload-check/ && find upload-check | head -30
+mergeArtifacts: true
 uploadArtefacts:
   - name: release-announcement-evidence
     path:
