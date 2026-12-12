@@ -13,10 +13,18 @@ testDiscovery:
   mode: local
   command: python3 run.py --discover
 testRunnerCommand: python3 run.py --revision before --surface hyperexecute --spec "$test"
+alwaysRunPostSteps: true
+post:
+  - pwd
+  - find evidence -maxdepth 4 | head -60
+  - mkdir -p upload-check && cp -R evidence/before upload-check/ && find upload-check | head -30
 uploadArtifacts:
   - name: release-announcement-evidence
     path:
       - evidence/before/**
+  - name: upload-check
+    path:
+      - upload-check/**
 report: true
 partialReports:
   frameworkName: junit
