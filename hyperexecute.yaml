@@ -14,7 +14,7 @@ testDiscovery:
   command: python3 run.py --discover
 testRunnerCommand: python3 run.py --revision before --surface hyperexecute --spec "$test"
 mergeArtifacts: true
-uploadArtifacts:
+uploadArtefacts:
   - name: release-announcement-evidence
     path:
       - evidence/before/**
